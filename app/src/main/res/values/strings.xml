@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Block Ascent</string>
+    <string name="nav_play">Play</string>
+    <string name="nav_leaderboard">Ranks</string>
+    <string name="nav_achievements">Badges</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="hero_banner_cd">Block Ascent 3D floating puzzle cubes soaring toward a crystal citadel</string>
+    <string name="boss_banner_cd">Molten obsidian puzzle boss guardian arena</string>
+    <string name="survival_banner_cd">Glowing crystal vortex for timed survival blitz</string>
+    <string name="tagline">Stack. Blast. Defeat Bosses. Climb Forever.</string>
+</resources>

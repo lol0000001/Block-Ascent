@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Authenticated player profile, cumulative stats, settings, friend codes, and unlocked achievements.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the player." },
+        "displayName": { "type": "string", "description": "Public display name shown on leaderboards." },
+        "friendCode": { "type": "string", "description": "6-character uppercase code friends can use to connect." },
+        "avatarColorHex": { "type": "string", "description": "Hex color for player avatar badge." },
+        "highestLevel": { "type": "integer", "description": "Highest unlocked level number." },
+        "totalScore": { "type": "integer", "description": "Cumulative score across completed levels." },
+        "bestSurvivalScore": { "type": "integer", "description": "Highest score achieved in Timed Survival mode." },
+        "bestCombo": { "type": "integer", "description": "Highest combo multiplier streak achieved." },
+        "bossesDefeated": { "type": "integer", "description": "Total unique boss stages cleared." },
+        "blocksCleared": { "type": "integer", "description": "Total individual 3D blocks cleared." },
+        "linesCleared": { "type": "integer", "description": "Total rows and columns blasted." },
+        "totalStars": { "type": "integer", "description": "Total stars earned across all levels." },
+        "achievementIds": { "type": "array", "description": "List of unlocked achievement IDs (max 50)." },
+        "friendCodes": { "type": "array", "description": "List of followed friend codes (max 50)." },
+        "soundEnabled": { "type": "boolean", "description": "Whether synthesized arcade SFX are enabled." },
+        "hapticsEnabled": { "type": "boolean", "description": "Whether haptic feedback is enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "userId", "displayName", "friendCode", "avatarColorHex",
+        "highestLevel", "totalScore", "bestSurvivalScore", "bestCombo",
+        "bossesDefeated", "blocksCleared", "linesCleared", "totalStars",
+        "achievementIds", "friendCodes", "soundEnabled", "hapticsEnabled",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "LevelRecord": {
+      "title": "LevelRecord",
+      "description": "Best score and star rating for a specific Block Ascent level.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "level": { "type": "integer", "description": "Level number (1-5000)." },
+        "stars": { "type": "integer", "description": "Best star rating (0-3)." },
+        "bestScore": { "type": "integer", "description": "Best score achieved on this level." },
+        "clearedCount": { "type": "integer", "description": "Number of times this level was cleared." },
+        "mode": { "type": "string", "enum": ["STANDARD", "BOSS", "SURVIVAL"], "description": "Level mode." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["userId", "level", "stars", "bestScore", "clearedCount", "mode", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public competitive score entry for global and friends leaderboards (no PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Public gamer display name." },
+        "friendCode": { "type": "string", "description": "6-character friend code for filtering friends." },
+        "avatarColorHex": { "type": "string", "description": "Hex color for avatar badge." },
+        "board": { "type": "string", "enum": ["ASCENT", "SURVIVAL"], "description": "Leaderboard category." },
+        "score": { "type": "integer", "description": "Best competitive score for this board." },
+        "highestLevel": { "type": "integer", "description": "Highest level reached." },
+        "bossesDefeated": { "type": "integer", "description": "Boss stages defeated." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "userId", "displayName", "friendCode", "avatarColorHex",
+        "board", "score", "highestLevel", "bossesDefeated",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Private owner-scoped player profile, stats, friend codes, and achievements."
+    },
+    "/users/{userId}/levelRecords/{levelId}": {
+      "schema": { "$ref": "#/entities/LevelRecord" },
+      "description": "Per-level progress records scoped to the owning user."
+    },
+    "/leaderboards/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global leaderboard entries keyed by {userId}_{board}."
+    }
+  }
+}

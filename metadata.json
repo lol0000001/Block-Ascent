@@ -1,0 +1,6 @@
+{
+  "name": "Block Ascent",
+  "description": "3D Block Blast puzzle game with boss stages every 10 levels, timed survival every 50 levels, global leaderboards, and achievements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
